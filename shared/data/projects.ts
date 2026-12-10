@@ -39,6 +39,7 @@ export const projects: ProjectItem[] = [
       '/images/projects/nexa-store/nexa-admin.png',
       '/images/projects/nexa-store/nexa-rtl.png',
     ],
+    liveUrl: 'https://nexa-ecommerce-mu.vercel.app',
     repoUrl: 'https://github.com/Ahmedtaher820/Ecommerce-Nexa-Store-Nuxt',
     featured: true,
     year: '2025',

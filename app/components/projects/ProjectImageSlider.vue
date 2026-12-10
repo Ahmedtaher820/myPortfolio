@@ -17,6 +17,7 @@ const touchDeltaX = ref(0)
 const slides = computed(() => (props.images.length ? props.images : []))
 const count = computed(() => slides.value.length)
 const canSlide = computed(() => count.value > 1)
+const isModal = computed(() => props.size === 'modal')
 
 watch(
   () => props.images,
@@ -81,7 +82,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 <template>
   <div
     class="project-slider relative flex flex-col bg-ink-soft select-none"
-    :class="size === 'page' ? 'border border-white/10' : ''"
+    :class="isModal ? 'h-full min-h-0 px-2 sm:px-2.5' : 'border border-white/10'"
     role="region"
     :aria-roledescription="canSlide ? 'carousel' : undefined"
     :aria-label="`${alt} gallery`"
@@ -89,7 +90,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
     <div
       ref="track"
       class="relative w-full overflow-hidden"
-      :class="size === 'page' ? 'aspect-[16/10] max-h-[520px]' : 'aspect-[16/10] min-h-[220px] md:min-h-[280px]'"
+      :class="isModal ? 'flex-1 min-h-0 mt-2 sm:mt-2.5' : 'aspect-[16/10] max-h-[520px]'"
       @touchstart.passive="onTouchStart"
       @touchmove.passive="onTouchMove"
       @touchend.passive="onTouchEnd"
@@ -101,13 +102,14 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
         <figure
           v-for="(img, i) in slides"
           :key="img"
-          class="relative shrink-0 w-full h-full m-0 bg-ink flex items-center justify-center"
+          class="relative shrink-0 w-full h-full m-0 bg-ink overflow-hidden"
           :aria-hidden="i !== index"
         >
           <img
             :src="img"
             :alt="i === index ? `${alt} screenshot ${i + 1} of ${count}` : ''"
-            class="max-w-full max-h-full w-full h-full object-contain object-center"
+            class="absolute inset-0 w-full h-full"
+            :class="isModal ? 'object-cover object-top' : 'object-contain object-center'"
             :loading="i === 0 ? 'eager' : 'lazy'"
             decoding="async"
             draggable="false"
@@ -118,7 +120,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
       <template v-if="canSlide">
         <button
           type="button"
-          class="absolute left-2 top-1/2 -translate-y-1/2 z-[2] w-9 h-9 md:w-10 md:h-10 inline-flex items-center justify-center border border-white/25 bg-ink/70 text-white hover:border-accent hover:text-accent transition-colors"
+          class="absolute left-1.5 top-1/2 -translate-y-1/2 z-[2] w-8 h-8 md:w-9 md:h-9 inline-flex items-center justify-center border border-white/25 bg-ink/75 text-white hover:border-accent hover:text-accent transition-colors"
           aria-label="Previous image"
           @click="prev"
         >
@@ -128,7 +130,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
         </button>
         <button
           type="button"
-          class="absolute right-2 top-1/2 -translate-y-1/2 z-[2] w-9 h-9 md:w-10 md:h-10 inline-flex items-center justify-center border border-white/25 bg-ink/70 text-white hover:border-accent hover:text-accent transition-colors"
+          class="absolute right-1.5 top-1/2 -translate-y-1/2 z-[2] w-8 h-8 md:w-9 md:h-9 inline-flex items-center justify-center border border-white/25 bg-ink/75 text-white hover:border-accent hover:text-accent transition-colors"
           aria-label="Next image"
           @click="next"
         >
@@ -147,7 +149,11 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
       </p>
     </div>
 
-    <div v-if="canSlide" class="flex flex-col gap-2 p-3">
+    <div
+      v-if="canSlide"
+      class="flex flex-col gap-1.5 shrink-0"
+      :class="isModal ? 'px-0 py-2' : 'p-3'"
+    >
       <div class="flex justify-center gap-1.5" role="tablist" :aria-label="`${alt} slides`">
         <button
           v-for="(_, i) in slides"
@@ -161,12 +167,12 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
           @click="go(i)"
         />
       </div>
-      <div class="flex gap-2 overflow-x-auto pb-0.5">
+      <div class="flex gap-1.5 overflow-x-auto pb-0.5">
         <button
           v-for="(img, i) in slides"
           :key="`thumb-${img}`"
           type="button"
-          class="shrink-0 w-16 h-12 border overflow-hidden bg-ink"
+          class="shrink-0 w-14 h-10 border overflow-hidden bg-ink"
           :class="i === index ? 'border-accent' : 'border-white/20 hover:border-white/40'"
           :aria-label="`Thumbnail ${i + 1}`"
           :aria-current="i === index ? 'true' : undefined"
