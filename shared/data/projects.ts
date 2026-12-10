@@ -1,11 +1,92 @@
 import type { ProjectItem } from '../types/portfolio'
 
-/** Exact brief order for primary eight; moreWork after */
+/** Featured personal builds first, then CV brief order; moreWork after */
 export const projects: ProjectItem[] = [
+  {
+    id: 'nexa-store',
+    slug: 'nexa-store',
+    number: '001',
+    name: 'Nexa Store',
+    company: 'Personal product',
+    industry: 'E-Commerce',
+    description:
+      'Full-stack e-commerce storefront and RBAC admin dashboard with English/Arabic RTL, typed APIs, and end-to-end test coverage.',
+    role: 'Full-Stack Developer',
+    contributions: [
+      'Built the Nuxt 3 / Vue 3 storefront with Pinia cart, product catalog, and checkout flows.',
+      'Modeled data with Drizzle/libSQL and validated inputs with Zod across server routes.',
+      'Shipped EN/AR RTL localization and an RBAC admin dashboard for catalog and orders.',
+      'Covered critical paths with Vitest unit tests and Playwright end-to-end suites.',
+    ],
+    tech: [
+      'Nuxt 3',
+      'Vue 3',
+      'TypeScript',
+      'Pinia',
+      'Tailwind',
+      'Drizzle/libSQL',
+      'Zod',
+      'EN/AR RTL',
+      'Vitest/Playwright',
+      'RBAC admin',
+    ],
+    cover: '/images/projects/nexa-store/nexa-home.png',
+    images: [
+      '/images/projects/nexa-store/nexa-home.png',
+      '/images/projects/nexa-store/nexa-shop.png',
+      '/images/projects/nexa-store/nexa-product.png',
+      '/images/projects/nexa-store/nexa-checkout.png',
+      '/images/projects/nexa-store/nexa-admin.png',
+      '/images/projects/nexa-store/nexa-rtl.png',
+    ],
+    repoUrl: 'https://github.com/Ahmedtaher820/Ecommerce-Nexa-Store-Nuxt',
+    featured: true,
+    year: '2025',
+  },
+  {
+    id: 'restaurant-saas',
+    slug: 'restaurant-saas',
+    number: '002',
+    name: 'Restaurant SaaS',
+    company: 'Personal product',
+    industry: 'Multi-tenant QR ordering',
+    description:
+      'Multi-tenant QR ordering platform — guests scan a table QR for a branded Arabic/English menu, cart, and live order tracking; owners run dashboard, menu, tables/QR, and realtime kitchen boards.',
+    role: 'Full-Stack Developer',
+    contributions: [
+      'Built a Next.js + NestJS + Prisma/PostgreSQL monorepo for tenant storefronts and owner dashboards.',
+      'Implemented table QR menus with cart, guest ordering, and live order-status tracking.',
+      'Delivered realtime kitchen boards and owner tools for menu, tables, and QR management.',
+      'Added Super Admin plans and feature flags for multi-tenant SaaS control.',
+    ],
+    tech: [
+      'Next.js',
+      'NestJS',
+      'TypeScript',
+      'Prisma/PostgreSQL',
+      'Monorepo',
+      'Socket.IO',
+      'EN/AR RTL',
+      'Super Admin plans',
+      'Feature flags',
+    ],
+    cover: '/images/projects/restaurant-saas/restaurant-menu-qr.png',
+    images: [
+      '/images/projects/restaurant-saas/restaurant-menu-qr.png',
+      '/images/projects/restaurant-saas/restaurant-menu.png',
+      '/images/projects/restaurant-saas/restaurant-tracking.png',
+      '/images/projects/restaurant-saas/restaurant-admin.png',
+      '/images/projects/restaurant-saas/restaurant-orders.png',
+      '/images/projects/restaurant-saas/restaurant-superadmin.png',
+    ],
+    repoUrl: 'https://github.com/Ahmedtaher820/restaurant-saas',
+    featured: true,
+    year: '2025',
+  },
   {
     id: 'sumaya369',
     slug: 'sumaya369',
-    number: '001',
+    number: '003',
     name: 'Sumaya369 LMS',
     company: 'Elyak',
     industry: 'EdTech / LMS',
@@ -28,7 +109,7 @@ export const projects: ProjectItem[] = [
   {
     id: 'bemaal',
     slug: 'bemaal',
-    number: '002',
+    number: '004',
     name: 'Bemaal Fintech',
     company: 'Bemaal',
     industry: 'Fintech',
@@ -56,7 +137,7 @@ export const projects: ProjectItem[] = [
   {
     id: 'easypear',
     slug: 'easypear',
-    number: '003',
+    number: '005',
     name: 'EasyPear CRM/ERP',
     company: 'EasyPear',
     industry: 'CRM / ERP',
@@ -80,7 +161,7 @@ export const projects: ProjectItem[] = [
   {
     id: 'mahjoz',
     slug: 'mahjoz',
-    number: '004',
+    number: '006',
     name: 'Mahjoz Booking',
     company: 'Mahjoz',
     industry: 'Booking',
@@ -108,7 +189,7 @@ export const projects: ProjectItem[] = [
   {
     id: 'mashawirk',
     slug: 'mashawirk',
-    number: '005',
+    number: '007',
     name: 'Mashawirk',
     company: 'Personal product',
     industry: 'UAE transport / delivery',
@@ -134,7 +215,7 @@ export const projects: ProjectItem[] = [
   {
     id: 'moteelz',
     slug: 'moteelz',
-    number: '006',
+    number: '008',
     name: 'Moteelz Hotel Booking',
     company: 'Moteelz',
     industry: 'Hospitality / Booking',
@@ -162,7 +243,7 @@ export const projects: ProjectItem[] = [
   {
     id: 'clublab',
     slug: 'clublab-golf',
-    number: '007',
+    number: '009',
     name: 'ClubLab Golf',
     company: 'Nathan Digital',
     industry: 'Golf / ERP',
@@ -189,7 +270,7 @@ export const projects: ProjectItem[] = [
   {
     id: 'golfkraft',
     slug: 'golfkraft',
-    number: '008',
+    number: '010',
     name: 'GolfKraft',
     company: 'Nathan Digital',
     industry: 'Golf / ERP',
@@ -212,7 +293,7 @@ export const projects: ProjectItem[] = [
   {
     id: 'configurator',
     slug: 'configurator',
-    number: '009',
+    number: '011',
     name: 'ERP Configurator',
     company: 'Nathan Digital',
     industry: 'ERP tooling',
