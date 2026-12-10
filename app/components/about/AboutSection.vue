@@ -14,13 +14,15 @@ onMounted(() => {
   const ctx = gsap.context(() => {
     gsap.from('.about-reveal', {
       opacity: 0,
-      y: 28,
-      duration: 0.7,
-      stagger: 0.08,
+      y: 14,
+      duration: 0.32,
+      stagger: 0.04,
       ease: 'power2.out',
+      immediateRender: false,
       scrollTrigger: {
         trigger: root.value,
-        start: 'top 78%',
+        start: 'top 92%',
+        toggleActions: 'play none none none',
       },
     })
   }, root.value)

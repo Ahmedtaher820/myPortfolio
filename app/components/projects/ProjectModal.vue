@@ -6,12 +6,10 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{ close: [] }>()
-const activeImage = ref(0)
 
 watch(
   () => props.project,
   () => {
-    activeImage.value = 0
     if (props.project) {
       document.body.style.overflow = 'hidden'
     } else {
@@ -53,27 +51,11 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
         </button>
 
         <div class="grid md:grid-cols-2 gap-0">
-          <div class="bg-ink-soft">
-            <img
-              :src="project.images[activeImage] || project.cover"
-              :alt="`${project.name} screenshot`"
-              class="w-full h-56 md:h-full object-cover object-top min-h-[240px]"
-              loading="lazy"
-              decoding="async"
-            >
-            <div v-if="project.images.length > 1" class="flex gap-2 p-3 overflow-x-auto">
-              <button
-                v-for="(img, i) in project.images"
-                :key="img"
-                type="button"
-                class="shrink-0 w-16 h-12 border overflow-hidden"
-                :class="i === activeImage ? 'border-accent' : 'border-white/20'"
-                @click="activeImage = i"
-              >
-                <img :src="img" alt="" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              </button>
-            </div>
-          </div>
+          <ProjectsProjectImageSlider
+            :images="project.images.length ? project.images : [project.cover]"
+            :alt="project.name"
+            size="modal"
+          />
 
           <div class="p-6 md:p-8 space-y-4">
             <p class="text-accent font-display tracking-widest text-sm">{{ project.number }}</p>
