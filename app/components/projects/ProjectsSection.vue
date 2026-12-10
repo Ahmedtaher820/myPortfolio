@@ -40,7 +40,7 @@ function onImgError(e: Event) {
     <div class="section-pad relative">
       <UiSectionHeading title="Projects" tag="h2" />
       <p class="text-fog max-w-2xl mb-12 -mt-6">
-        Production work in brief order. Sumaya369 and Mashawirk are called out for migration/perf and personal-product ownership.
+        Featured personal full-stack builds first, then CV production work. Nexa Store, Restaurant SaaS, Sumaya369, and Mashawirk are called out for ownership and shipped impact.
       </p>
 
       <ul class="list-none m-0 p-0 space-y-5 md:space-y-6 max-w-5xl">
@@ -103,6 +103,19 @@ function onImgError(e: Event) {
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.6" />
                     <path d="M3.5 12h17M12 3.5c2.4 2.6 3.6 5.4 3.6 8.5S14.4 17.9 12 20.5C9.6 17.9 8.4 15.1 8.4 12S9.6 6.1 12 3.5Z" stroke="currentColor" stroke-width="1.4" />
+                  </svg>
+                </a>
+                <a
+                  v-if="project.repoUrl"
+                  :href="project.repoUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center w-10 h-10 border border-white/20 text-white/80 hover:border-accent hover:text-accent transition-colors"
+                  :aria-label="`GitHub repository for ${project.name}`"
+                  @click.stop
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C6.477 2 2 6.586 2 12.223c0 4.52 2.865 8.35 6.839 9.705.5.094.683-.222.683-.492 0-.243-.01-1.042-.014-1.89-2.782.618-3.369-1.21-3.369-1.21-.455-1.18-1.11-1.494-1.11-1.494-.908-.635.069-.622.069-.622 1.003.072 1.531 1.053 1.531 1.053.892 1.563 2.341 1.112 2.91.85.091-.662.35-1.112.636-1.367-2.22-.258-4.555-1.136-4.555-5.057 0-1.117.39-2.031 1.029-2.747-.103-.259-.446-1.3.098-2.708 0 0 .84-.275 2.75 1.048A9.35 9.35 0 0 1 12 6.98a9.35 9.35 0 0 1 2.504.345c1.909-1.323 2.748-1.048 2.748-1.048.546 1.408.202 2.449.1 2.708.64.716 1.028 1.63 1.028 2.747 0 3.932-2.338 4.796-4.566 5.049.359.317.679.942.679 1.9 0 1.372-.012 2.477-.012 2.814 0 .272.18.59.688.49C19.138 20.57 22 16.74 22 12.223 22 6.586 17.523 2 12 2Z" />
                   </svg>
                 </a>
                 <span class="text-xs text-fog ml-1 hidden sm:inline">{{ project.company }} · {{ project.industry }}</span>

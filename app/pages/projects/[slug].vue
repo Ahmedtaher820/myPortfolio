@@ -52,15 +52,26 @@ useHead({
           class="text-xs border border-accent/40 text-accent px-2 py-1"
         >{{ t }}</span>
       </div>
-      <a
-        v-if="project.liveUrl"
-        :href="project.liveUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn-outline"
-      >
-        Live Preview
-      </a>
+      <div class="flex flex-wrap gap-3">
+        <a
+          v-if="project.liveUrl"
+          :href="project.liveUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-outline"
+        >
+          Live Preview
+        </a>
+        <a
+          v-if="project.repoUrl"
+          :href="project.repoUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-outline"
+        >
+          GitHub
+        </a>
+      </div>
     </article>
     <LayoutAppFooter />
   </div>

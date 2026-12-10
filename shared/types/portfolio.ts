@@ -29,6 +29,8 @@ export interface ProjectItem {
   /** CV-backed display year or range when known */
   year?: string
   liveUrl?: string
+  /** Public GitHub repository when there is no live demo yet */
+  repoUrl?: string
   featured?: boolean
   moreWork?: boolean
 }
