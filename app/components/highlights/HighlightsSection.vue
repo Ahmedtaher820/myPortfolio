@@ -60,10 +60,10 @@ onMounted(() => {
           v-for="(h, i) in highlights"
           :key="h.id"
           class="hl-item border border-accent/30 bg-ink/70 px-5 py-6"
-          :initial="{ opacity: 0, y: 24 }"
+          :initial="{ opacity: 0, y: 12 }"
           :while-in-view="{ opacity: 1, y: 0 }"
-          :viewport="{ once: true, amount: 0.3 }"
-          :transition="{ duration: 0.5, delay: i * 0.06 }"
+          :viewport="{ once: true, amount: 0.05, margin: '0px 0px 35% 0px' }"
+          :transition="{ duration: 0.25, delay: Math.min(i * 0.02, 0.08) }"
         >
           <p class="font-display text-2xl md:text-3xl text-accent mb-2 leading-tight">{{ h.value }}</p>
           <p class="text-sm text-white font-medium mb-2">{{ h.label }}</p>

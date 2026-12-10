@@ -10,11 +10,16 @@ onMounted(() => {
   const ctx = gsap.context(() => {
     gsap.from('.skill-group', {
       opacity: 0,
-      y: 24,
-      duration: 0.65,
-      stagger: 0.08,
+      y: 12,
+      duration: 0.28,
+      stagger: 0.03,
       ease: 'power2.out',
-      scrollTrigger: { trigger: root.value, start: 'top 78%' },
+      immediateRender: false,
+      scrollTrigger: {
+        trigger: root.value,
+        start: 'top 92%',
+        toggleActions: 'play none none none',
+      },
     })
   }, root.value)
   onBeforeUnmount(() => ctx.revert())

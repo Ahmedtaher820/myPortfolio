@@ -25,11 +25,16 @@ onMounted(() => {
   const ctx = gsap.context(() => {
     gsap.from('.contact-reveal', {
       opacity: 0,
-      y: 30,
-      duration: 0.75,
-      stagger: 0.1,
+      y: 14,
+      duration: 0.3,
+      stagger: 0.04,
       ease: 'power2.out',
-      scrollTrigger: { trigger: root.value, start: 'top 78%' },
+      immediateRender: false,
+      scrollTrigger: {
+        trigger: root.value,
+        start: 'top 92%',
+        toggleActions: 'play none none none',
+      },
     })
   }, root.value)
   onBeforeUnmount(() => ctx.revert())

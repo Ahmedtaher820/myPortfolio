@@ -33,11 +33,13 @@ useHead({
       <p class="font-display text-accent tracking-[0.2em] mt-8 mb-2">{{ project.number }}</p>
       <h1 class="text-4xl md:text-5xl mb-3">{{ project.name }}</h1>
       <p class="text-fog mb-8">{{ project.company }} · {{ project.industry }}</p>
-      <img
-        :src="project.cover"
-        :alt="project.name"
-        class="w-full max-h-[480px] object-cover object-top border border-white/10 mb-8"
-      >
+      <div class="mb-8">
+        <ProjectsProjectImageSlider
+          :images="project.images.length ? project.images : [project.cover]"
+          :alt="project.name"
+          size="page"
+        />
+      </div>
       <p class="text-lg text-white/85 leading-relaxed mb-6">{{ project.description }}</p>
       <h2 class="text-accent text-sm uppercase tracking-wider mb-2">Role</h2>
       <p class="mb-6">{{ project.role }}</p>

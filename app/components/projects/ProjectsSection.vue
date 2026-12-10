@@ -48,10 +48,10 @@ function onImgError(e: Event) {
           v-for="(project, index) in primaryProjects"
           :key="project.id"
           class="relative"
-          :initial="reduced ? false : { opacity: 0, y: 36 }"
+          :initial="reduced ? false : { opacity: 0, y: 16 }"
           :while-in-view="{ opacity: 1, y: 0 }"
-          :viewport="{ once: true, amount: 0.2 }"
-          :transition="{ duration: 0.55, delay: Math.min(index * 0.05, 0.35), ease: 'easeOut' }"
+          :viewport="{ once: true, amount: 0.05, margin: '0px 0px 35% 0px' }"
+          :transition="{ duration: 0.28, delay: Math.min(index * 0.02, 0.08), ease: 'easeOut' }"
           @pointerenter="hoveredId = project.id"
           @pointerleave="hoveredId = null"
         >
@@ -172,10 +172,10 @@ function onImgError(e: Event) {
           <motion.li
             v-for="(project, i) in moreProjects"
             :key="project.id"
-            :initial="reduced ? false : { opacity: 0, y: 20 }"
+            :initial="reduced ? false : { opacity: 0, y: 12 }"
             :while-in-view="{ opacity: 1, y: 0 }"
-            :viewport="{ once: true }"
-            :transition="{ duration: 0.45, delay: i * 0.05 }"
+            :viewport="{ once: true, amount: 0.05, margin: '0px 0px 35% 0px' }"
+            :transition="{ duration: 0.25, delay: Math.min(i * 0.02, 0.06) }"
           >
             <article
               class="border border-white/10 bg-ink/50 px-5 py-5 md:px-6 flex flex-col sm:flex-row sm:items-center gap-4 cursor-pointer hover:border-accent/40 transition-colors"
