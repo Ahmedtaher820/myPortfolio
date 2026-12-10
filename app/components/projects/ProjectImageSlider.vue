@@ -102,14 +102,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
         <figure
           v-for="(img, i) in slides"
           :key="img"
-          class="relative shrink-0 w-full h-full m-0 bg-ink overflow-hidden"
+          class="relative shrink-0 w-full h-full m-0 bg-ink-soft overflow-hidden"
           :aria-hidden="i !== index"
         >
           <img
             :src="img"
             :alt="i === index ? `${alt} screenshot ${i + 1} of ${count}` : ''"
-            class="absolute inset-0 w-full h-full"
-            :class="isModal ? 'object-cover object-top' : 'object-contain object-center'"
+            class="absolute inset-0 w-full h-full object-contain object-center"
             :loading="i === 0 ? 'eager' : 'lazy'"
             decoding="async"
             draggable="false"
@@ -172,7 +171,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
           v-for="(img, i) in slides"
           :key="`thumb-${img}`"
           type="button"
-          class="shrink-0 w-14 h-10 border overflow-hidden bg-ink"
+          class="shrink-0 w-14 h-10 border overflow-hidden bg-ink-soft"
           :class="i === index ? 'border-accent' : 'border-white/20 hover:border-white/40'"
           :aria-label="`Thumbnail ${i + 1}`"
           :aria-current="i === index ? 'true' : undefined"
@@ -181,7 +180,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
           <img
             :src="img"
             alt=""
-            class="w-full h-full object-cover object-top"
+            class="w-full h-full object-contain object-center"
             loading="lazy"
             decoding="async"
             draggable="false"
